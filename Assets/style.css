@@ -1,0 +1,470 @@
+
+/* ========================================
+   CONFIGURAÇÕES GERAIS
+======================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    padding: 80px 20px 50px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 25px;
+
+    background: #0d1117;
+    color: #e6edf3;
+
+    font-family: "Segoe UI", Arial, sans-serif;
+}
+
+
+/* ========================================
+   ÁREA DE PESQUISA
+======================================== */
+
+#area-inputs {
+    width: 100%;
+    max-width: 750px;
+
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    padding: 22px;
+
+    background: #161b22;
+    border: 1px solid #30363d;
+    border-radius: 14px;
+
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+}
+
+#area-inputs label {
+    color: #e6edf3;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+#usuarios {
+    flex: 1;
+    min-width: 0;
+
+    padding: 13px 16px;
+
+    color: #e6edf3;
+    background: #0d1117;
+
+    border: 1px solid #30363d;
+    border-radius: 9px;
+
+    outline: none;
+    font-size: 14px;
+
+    transition: 0.2s;
+}
+
+#usuarios::placeholder {
+    color: #6e7681;
+}
+
+#usuarios:focus {
+    border-color: #2f81f7;
+    box-shadow: 0 0 0 3px rgba(47, 129, 247, 0.15);
+}
+
+
+/* ========================================
+   BOTÃO DE PESQUISA
+======================================== */
+
+#btn-pesquisa {
+    padding: 13px 22px;
+
+    color: white;
+    background: #238636;
+
+    border: 1px solid rgba(240, 246, 252, 0.1);
+    border-radius: 9px;
+
+    font-size: 14px;
+    font-weight: 600;
+
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+#btn-pesquisa:hover:not(:disabled) {
+    background: #2ea043;
+    transform: translateY(-2px);
+}
+
+#btn-pesquisa:active {
+    transform: scale(0.97);
+}
+
+#btn-pesquisa:disabled {
+    background: #30363d;
+    color: #8b949e;
+    cursor: not-allowed;
+}
+
+
+/* ========================================
+   ÁREA DE INFORMAÇÕES
+======================================== */
+
+#area-informacoes {
+    width: 100%;
+    max-width: 750px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 18px;
+
+    padding: 35px 25px;
+
+    background: #161b22;
+    border: 1px solid #30363d;
+    border-radius: 14px;
+
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+}
+
+
+/* ========================================
+   NOME DO DESENVOLVEDOR
+======================================== */
+
+#nome {
+    width: 100%;
+    text-align: center;
+}
+
+#nome h5 {
+    margin-bottom: 7px;
+
+    color: #8b949e;
+    font-size: 12px;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+#nome p {
+    color: #58a6ff;
+    font-size: 24px;
+    font-weight: 700;
+}
+
+
+/* ========================================
+   FOTO DE PERFIL
+======================================== */
+
+#fotoDePerfil[src]:not([src=""]) {
+    display: block;
+
+    width: 145px;
+    height: 145px;
+
+    object-fit: cover;
+
+    border: 4px solid #30363d;
+    border-radius: 50%;
+
+    box-shadow: 0 0 25px rgba(47, 129, 247, 0.15);
+
+    transition: 0.3s;
+}
+
+#fotoDePerfil[src]:not([src=""]):hover {
+    transform: scale(1.05);
+    border-color: #58a6ff;
+}
+
+
+/* ========================================
+   BIOGRAFIA
+======================================== */
+
+#biografia {
+    width: 100%;
+    max-width: 550px;
+
+    padding: 18px;
+
+    background: #0d1117;
+    border: 1px solid #30363d;
+    border-radius: 10px;
+
+    text-align: center;
+}
+
+#biografia h5 {
+    margin-bottom: 8px;
+
+    color: #58a6ff;
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+#biografia p {
+    color: #c9d1d9;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+
+/* ========================================
+   ALERTA DE ERRO
+======================================== */
+
+#erro {
+    display: none;
+
+    position: fixed;
+    top: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+
+    width: min(500px, calc(100% - 32px));
+
+    padding: 18px 20px;
+
+    color: #fecaca;
+    background: #2b1519;
+
+    border: 1px solid #7f1d1d;
+    border-left: 5px solid #ef4444;
+    border-radius: 10px;
+
+    font-size: 14px;
+    line-height: 1.6;
+
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+
+    z-index: 999;
+}
+
+#erro h3 {
+    margin-bottom: 5px;
+
+    color: #f87171;
+    font-size: 14px;
+    font-weight: 700;
+}
+
+
+/* ========================================
+   ALERTA DE SUCESSO / AGUARDE
+======================================== */
+
+#sucesso {
+    display: none;
+
+    position: fixed;
+    top: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+
+    width: min(500px, calc(100% - 32px));
+
+    padding: 18px 20px;
+
+    color: #bbf7d0;
+    background: #142b1c;
+
+    border: 1px solid #166534;
+    border-left: 5px solid #22c55e;
+    border-radius: 10px;
+
+    font-size: 14px;
+    line-height: 1.6;
+
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+
+    z-index: 999;
+}
+
+#sucesso h3 {
+    margin-bottom: 5px;
+
+    color: #4ade80;
+    font-size: 14px;
+    font-weight: 700;
+}
+
+
+/* ========================================
+   ÁREA DE REPOSITÓRIOS
+======================================== */
+
+#area-repositorios {
+    width: 100%;
+    max-width: 750px;
+
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+
+    padding: 25px;
+
+    background: #161b22;
+    border: 1px solid #30363d;
+    border-radius: 14px;
+}
+
+#area-repositorios h2 {
+    color: #e6edf3;
+    font-size: 19px;
+    margin-bottom: 5px;
+}
+
+/* Cards de repositórios gerados pelo JS */
+
+#area-repositorios .repositorio {
+    padding: 18px;
+
+    background: #0d1117;
+    border: 1px solid #30363d;
+    border-radius: 10px;
+
+    transition: 0.2s;
+}
+
+#area-repositorios .repositorio:hover {
+    border-color: #2f81f7;
+    transform: translateY(-2px);
+}
+
+#area-repositorios .repositorio h3 {
+    color: #58a6ff;
+    font-size: 15px;
+}
+
+#area-repositorios .repositorio p {
+    margin-top: 8px;
+    color: #8b949e;
+    font-size: 13px;
+}
+
+
+/* ========================================
+   ESTATÍSTICAS
+======================================== */
+
+#estatisticas {
+    width: 100%;
+    max-width: 750px;
+
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 15px;
+
+    padding: 25px;
+
+    background: #161b22;
+    border: 1px solid #30363d;
+    border-radius: 14px;
+}
+
+#estatisticas h2 {
+    width: 100%;
+    color: #e6edf3;
+    font-size: 19px;
+}
+
+/* Cards de estatísticas gerados pelo JS */
+
+#estatisticas .card-estatistica {
+    flex: 1;
+    min-width: 130px;
+
+    padding: 20px 15px;
+
+    background: #0d1117;
+    border: 1px solid #30363d;
+    border-radius: 10px;
+
+    text-align: center;
+    transition: 0.2s;
+}
+
+#estatisticas .card-estatistica:hover {
+    border-color: #2f81f7;
+    transform: translateY(-3px);
+}
+
+#estatisticas .card-estatistica h3 {
+    color: #8b949e;
+    font-size: 12px;
+    font-weight: 500;
+}
+
+#estatisticas .card-estatistica p {
+    margin-top: 10px;
+
+    color: #58a6ff;
+    font-size: 25px;
+    font-weight: 700;
+}
+
+
+/* ========================================
+   RESPONSIVIDADE
+======================================== */
+
+@media (max-width: 550px) {
+
+    body {
+        padding: 90px 15px 30px;
+        gap: 18px;
+    }
+
+    #area-inputs {
+        flex-wrap: wrap;
+        padding: 16px;
+    }
+
+    #area-inputs label {
+        width: 100%;
+    }
+
+    #usuarios {
+        width: 100%;
+    }
+
+    #btn-pesquisa {
+        width: 100%;
+    }
+
+    #area-informacoes,
+    #area-repositorios,
+    #estatisticas {
+        padding: 20px 15px;
+    }
+
+    #fotoDePerfil[src]:not([src=""]) {
+        width: 115px;
+        height: 115px;
+    }
+
+    #nome p {
+        font-size: 20px;
+    }
+
+    #estatisticas .card-estatistica {
+        min-width: 100px;
+    }
+
+}
